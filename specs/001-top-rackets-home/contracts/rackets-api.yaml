@@ -1,0 +1,95 @@
+openapi: 3.1.0
+info:
+  title: Paletero Rackets Read API
+  version: 0.1.0
+  description: >
+    Read-only Supabase-backed contracts used by the mobile home screen for the daily
+    top-10 feed and full-catalog name search.
+servers:
+  - url: https://zbijbuglnjzwvdqhssxb.supabase.co
+paths:
+  /rest/v1/rpc/get_top_rackets_of_the_day:
+    get:
+      summary: Fetch the daily top 10 rackets
+      description: Returns up to 10 rackets ordered by daily ranking position.
+      operationId: getTopRacketsOfTheDay
+      parameters: []
+      responses:
+        "200":
+          description: Top-10 list returned successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 10
+                items:
+                  $ref: "#/components/schemas/RankedRacket"
+        "401":
+          description: Missing or invalid credentials
+        "500":
+          description: Backend error
+  /rest/v1/rpc/search_rackets_by_name:
+    get:
+      summary: Search rackets by name
+      description: Returns broader catalog matches ordered by name-match relevance.
+      operationId: searchRacketsByName
+      parameters:
+        - in: query
+          name: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+          description: User-entered racket name fragment after debounce.
+      responses:
+        "200":
+          description: Search results returned successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  allOf:
+                    - $ref: "#/components/schemas/RankedRacket"
+                    - type: object
+                      required:
+                        - relevance_score
+                      properties:
+                        relevance_score:
+                          type: number
+        "400":
+          description: Query missing or invalid
+        "401":
+          description: Missing or invalid credentials
+        "500":
+          description: Backend error
+components:
+  schemas:
+    RankedRacket:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+        - brand_name
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        name:
+          type: string
+        brand_name:
+          type: string
+        image_url:
+          type:
+            - string
+            - "null"
+          format: uri
+        ranking_position:
+          type:
+            - integer
+            - "null"
+          minimum: 1
+          maximum: 10
