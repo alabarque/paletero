@@ -1,0 +1,26 @@
+{
+  "name": "paletero",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "android": "npm run android --workspace @paletero/mobile",
+    "ios": "npm run ios --workspace @paletero/mobile",
+    "lint": "eslint . --max-warnings=0",
+    "start": "npm run start --workspace @paletero/mobile",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.10.0",
+    "@types/node": "^22.7.4",
+    "@types/react": "^18.3.3",
+    "eslint": "^9.10.0",
+    "globals": "^15.9.0",
+    "typescript": "^5.6.2",
+    "typescript-eslint": "^8.7.0",
+    "vitest": "^4.1.2"
+  }
+}

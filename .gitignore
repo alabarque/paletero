@@ -7,6 +7,10 @@ local.properties
 
 # Log/OS Files
 *.log
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
 
 # Android Studio generated files and folders
 captures/
@@ -19,6 +23,7 @@ output-metadata.json
 # IntelliJ
 *.iml
 .idea/
+.vscode/
 misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
@@ -32,6 +37,14 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Node / TypeScript / Expo
+node_modules/
+coverage/
+dist/
+.expo/
+.expo-shared/
+.env*
 
 # agents
 .agents/

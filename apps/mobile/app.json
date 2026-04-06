@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "paletero",
+    "slug": "paletero",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#111827"
+      },
+      "package": "com.anonymous.paletero"
+    },
+    "plugins": [
+      "expo-localization"
+    ]
+  }
+}

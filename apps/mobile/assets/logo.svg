@@ -1,0 +1,7 @@
+<svg viewBox="0 0 220 56" xmlns="http://www.w3.org/2000/svg">
+  <rect width="220" height="56" rx="18" fill="#111827"/>
+  <rect x="8" y="8" width="40" height="40" rx="14" fill="#F59E0B"/>
+  <path d="M21 18C25.6 18 29.5 21.9 29.5 26.5C29.5 31.1 25.6 35 21 35C16.4 35 12.5 31.1 12.5 26.5C12.5 21.9 16.4 18 21 18Z" fill="#111827"/>
+  <path d="M31 13H38V40H31V13Z" fill="#111827"/>
+  <text x="58" y="35" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="24" font-weight="700">PALETERO</text>
+</svg>

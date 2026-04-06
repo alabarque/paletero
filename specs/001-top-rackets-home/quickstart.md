@@ -47,3 +47,9 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
 6. Confirm the title switches to the search-results title while search is active.
 7. Clear the query and confirm the daily top-10 title and list return.
 8. Tap the hamburger button and confirm the empty filters sheet opens and closes cleanly.
+
+## Performance Validation Notes
+
+1. Measure from app launch to the first visible top-10 cards and confirm it stays under 2 seconds on a normal network.
+2. Type a search query with several quick keystrokes and confirm only one request is triggered after 1000 ms of idle input.
+3. Scroll through the grid and open or close the filters sheet to confirm interactions remain smooth on a typical device.
