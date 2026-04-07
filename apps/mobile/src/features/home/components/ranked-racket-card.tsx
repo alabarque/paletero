@@ -3,10 +3,11 @@ import { Image, Text, View } from "react-native";
 
 import type { RankedRacket } from "@paletero/core";
 
-import { homeLayout } from "../view-models/home-layout";
+import type { HomeViewportMetrics } from "../view-models/home-viewport";
 
 interface RankedRacketCardProps {
   racket: RankedRacket;
+  viewport: HomeViewportMetrics;
   width: number;
 }
 
@@ -21,18 +22,19 @@ function getFallbackLabel(racket: RankedRacket): string {
 
 export function RankedRacketCard({
   racket,
+  viewport,
   width
 }: RankedRacketCardProps): JSX.Element {
   const [showPlaceholder, setShowPlaceholder] = useState(!racket.imageUrl);
 
   return (
     <View
-      className="mb-3 overflow-hidden rounded-[24px] border border-border bg-card"
+      className="overflow-hidden rounded-[24px] border border-border bg-card"
       style={{ width }}
     >
       <View
         className="items-center justify-center bg-surfaceMuted"
-        style={{ height: homeLayout.cardImageHeight }}
+        style={{ height: viewport.cardImageHeight }}
       >
         {showPlaceholder ? (
           <View className="h-20 w-20 items-center justify-center rounded-full bg-accent/20">

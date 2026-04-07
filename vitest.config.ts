@@ -13,7 +13,10 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["packages/core/tests/**/*.test.ts"],
+    include: [
+      "packages/core/tests/**/*.test.ts",
+      "apps/mobile/src/**/*.test.ts"
+    ],
     setupFiles: ["packages/core/tests/setup.ts"]
   }
 });
